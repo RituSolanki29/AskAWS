@@ -1,0 +1,502 @@
+[
+    {
+        "question_id": 1,
+        "question": "Why can't I connect to my EC2 instance using SSH?",
+        "rank": 1,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 1565,
+        "text": "Amazon Elastic Compute Cloud User Guide Connect to your Linux instance using an SSH client You can use Secure Shell (SSH) to connect to your Linux instance from your local computer. For more information about other options, see Connect to your EC2 instance. Note If you receive an error while attempting to connect to your instance, make sure that your instance meets all of the SSH connection prerequisites. If it meets all of the prerequisites, and you're still not able to connect to your Linux instance, see Troubleshoot issues connecting to your Amazon EC2 Linux instance. Contents • SSH connection prerequisites • Connect to your Linux instance using an SSH client SSH connection prerequisites Before you can connect to your Linux instance using SSH, complete the following tasks. Complete the general prerequisites. • Check that your instance has passed its status checks. It can take a few minutes for an instance to be ready to accept connection requests. For more information, see View status checks. • Get the required instance details. • Locate the private key and set permissions. • (Optional) Get the instance ﬁngerprint. Allow inbound SSH traﬃc from your IP address. Ensure that the security group associated with your instance allows incoming SSH traﬃc from your IP address. For more information, see Rules to connect to instances from your computer. Install an SSH client on your local computer (if needed). Your local computer might have an SSH client installed by default. You can verify this by entering the following command in a terminal window. If your computer doesn't recognize the command, you must install an SSH client. Connect to your Linux instance using SSH 1542",
+        "reranker_score": 7.194157600402832,
+        "relevance": 1
+    },
+    {
+        "question_id": 1,
+        "question": "Why can't I connect to my EC2 instance using SSH?",
+        "rank": 2,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 1624,
+        "text": "use your own SSH key and connect to your instance from the SSH client of your choice while using the EC2 Instance Connect API. This enables you to beneﬁt from the EC2 Instance Connect capability to push a public key to the instance. This connection method works for instances with public and private IP addresses. Connect using a public IP and EC2 Instance Connect 1601",
+        "reranker_score": 6.87294864654541,
+        "relevance": 2
+    },
+    {
+        "question_id": 1,
+        "question": "Why can't I connect to my EC2 instance using SSH?",
+        "rank": 3,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3443,
+        "text": "Amazon Elastic Compute Cloud User Guide Important Because Amazon EC2 doesn't keep a copy of your private key, there is no way to recover a private key if you lose it. However, there can still be a way to connect to instances for which you've lost the private key. For more information, see I've lost my private key. How can I connect to my instance? As an alternative to key pairs, you can use AWS Systems Manager Session Manager to connect to your instance with an interactive browser-based shell or the AWS Command Line Interface (AWS CLI). Contents • Create a key pair for your Amazon EC2 instance • Describe your key pairs • Delete your key pair • Add or replace a public key on your Linux instance • Verify the ﬁngerprint of your key pair Create a key pair for your Amazon EC2 instance You can use Amazon EC2 to create your key pairs, or you can use a third-party tool to create your key pairs, and then import them to Amazon EC2. Amazon EC2 supports 2048-bit SSH-2 RSA keys for Linux and Windows instances. Amazon EC2 also supports ED25519 keys for Linux instances. For instructions on how to connect to your instance after you have created a key pair, see the section called “Connect to your Linux instance using SSH” and the section called “Connect to your Windows instance using RDP”. Contents • Create a key pair using Amazon EC2 • Create a key pair using AWS CloudFormation • Create a key pair using a third-party tool and import the public key to Amazon EC2 Create a key pair 3420",
+        "reranker_score": 6.4250664710998535,
+        "relevance": 1
+    },
+    {
+        "question_id": 1,
+        "question": "Why can't I connect to my EC2 instance using SSH?",
+        "rank": 4,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 1564,
+        "text": "Amazon Elastic Compute Cloud User Guide ec2: ############################################################# Note You'll reference this ﬁngerprint when you connect to the instance. Connect to your Linux instance using SSH There are multiple ways to connect to your Linux instance using SSH. Some ways depend on the operating system of the local computer that you connect from. Other methods are browser-based, such as EC2 Instance Connect or AWS Systems Manager Session Manager, and can be used from any computer. You can use SSH to connect to your Linux instance and run commands, or use SSH to transfer ﬁles between your local computer and your instance. Before you connect to your Linux instance using SSH, complete the following prerequisites: • Check that your instance has passed its status checks. It can take a few minutes for an instance to be ready to accept connection requests. For more information, see View status checks. • Ensure that the security group associated with your instance allows incoming SSH traﬃc from your IP address. For more information, see Rules to connect to instances from your computer. • Get the required instance details. • Locate the private key and set permissions. • (Optional) Get the instance ﬁngerprint. Then, choose from one of the following options to connect to your Linux instance using SSH. • Connect using an SSH client • Connect using PuTTY • Transfer ﬁles using SCP If you can't connect to your instance and need help troubleshooting, see Troubleshoot issues connecting to your Amazon EC2 Linux instance. Connect to your Linux instance using SSH 1541",
+        "reranker_score": 6.357900619506836,
+        "relevance": 0
+    },
+    {
+        "question_id": 1,
+        "question": "Why can't I connect to my EC2 instance using SSH?",
+        "rank": 5,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 1624,
+        "text": "Amazon Elastic Compute Cloud User Guide If you only know the instance ID, and want to let EC2 Instance Connect determine the connection type to use when connecting to your instance, use the ec2-instance-connect ssh CLI command with the instance ID. aws ec2-instance-connect ssh --instance-id i-1234567890example To connect to an instance using the instance ID and an EC2 Instance Connect Endpoint If you want to connect to your instance over an EC2 Instance Connect Endpoint, use the preceding command and also specify the --connection-type parameter with the eice value. aws ec2-instance-connect ssh --instance-id i-1234567890example --connection-type eice To connect to an instance using the instance ID and your own private key ﬁle If you want to connect to your instance over an EC2 Instance Connect Endpoint using your own private key, specify the instance ID and the path to the private key ﬁle. Do not include file:// in the path; the following example will fail: file:///path/to/key. aws ec2-instance-connect ssh --instance-id i-1234567890example --private-key-file / path/to/key.pem Tip If you get an error when using these commands, make sure that you're using AWS CLI version 2, because the ssh command is only available in this major version. We also recommend regularly updating to the latest minor version of AWS CLI version 2 to access the latest features. For more information, see About AWS CLI version 2 in the AWS Command Line Interface User Guide. Connect using your own key and SSH client You can use your own SSH key and connect to your instance from the SSH client of your choice while using the EC2 Instance Connect API. This enables you to beneﬁt from the EC2 Instance Connect capability to push a public key to the instance. This connection method works for instances with public and private IP addresses. Connect using a public IP",
+        "reranker_score": 6.328000068664551,
+        "relevance": 1
+    },
+    {
+        "question_id": 2,
+        "question": "What should I check if my EC2 instance fails its status checks?",
+        "rank": 1,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3728,
+        "text": "status check fails, Amazon EC2 increments the StatusCheckFailed_Performance metric. A failed performance status check also increments the StatusCheckFailed metric. View status checks for Amazon EC2 instances If your instance has a failed status check, you typically must address the problem yourself (for example, by rebooting the instance or by making instance conﬁguration changes). To troubleshoot Status checks 3705",
+        "reranker_score": 8.334919929504395,
+        "relevance": 2
+    },
+    {
+        "question_id": 2,
+        "question": "What should I check if my EC2 instance fails its status checks?",
+        "rank": 2,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3935,
+        "text": "Amazon Elastic Compute Cloud User Guide Step 9: Clean up (Optional) You can terminate the temporary instance if you have no further use for it. Select the temporary instance, and choose Instance state, Terminate (delete) instance. Troubleshoot Amazon EC2 Linux instances with failed status checks The following information can help you troubleshoot issues if your Linux instance fails a status check. First determine whether your applications are exhibiting any problems. If you verify that the instance is not running your applications as expected, review the status check information and the system logs. For examples of problems that can cause status checks to fail, see Status checks for Amazon EC2 instances. Contents • Review status check information • Retrieve the system logs • Troubleshoot system log errors for Linux instances • Out of memory: kill process • ERROR: mmu_update failed (Memory management update failed) • I/O error (block device failure) • I/O ERROR: neither local nor remote disk (Broken distributed block device) • request_module: runaway loop modprobe (Looping legacy kernel modprobe on older Linux versions) • \"FATAL: kernel too old\" and \"fsck: No such ﬁle or directory while trying to open /dev\" (Kernel and AMI mismatch) • \"FATAL: Could not load /lib/modules\" or \"BusyBox\" (Missing kernel modules) • ERROR Invalid kernel (EC2 incompatible kernel) • fsck: No such ﬁle or directory while trying to open... (File system not found) • General error mounting ﬁlesystems (failed mount) • VFS: Unable to mount root fs on unknown-block (Root ﬁlesystem mismatch) Linux instance failed status checks 3912",
+        "reranker_score": 7.393089771270752,
+        "relevance": 1
+    },
+    {
+        "question_id": 2,
+        "question": "What should I check if my EC2 instance fails its status checks?",
+        "rank": 3,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3722,
+        "text": "instance status check fails, typically you will need to address the problem yourself (for example, by rebooting the instance or by making modiﬁcations in your operating system). Examples of problems that may cause instance status checks to fail include: • Failed system status checks • Misconﬁgured networking or startup conﬁguration • Exhausted memory • Corrupted ﬁle system • Incompatible kernel For more information, see Status checks for Amazon EC2 instances. • Amazon CloudWatch alarms – Watch a single metric over a time period you specify, and perform one or more actions based on the value of the metric relative to a given threshold over 3699",
+        "reranker_score": 7.365257740020752,
+        "relevance": 2
+    },
+    {
+        "question_id": 2,
+        "question": "What should I check if my EC2 instance fails its status checks?",
+        "rank": 4,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3724,
+        "text": "Amazon Elastic Compute Cloud User Guide • Scheduled events for Amazon EC2 instances Status checks for Amazon EC2 instances With status checks, you can quickly determine whether there are problems that might prevent your instances from running your applications. Amazon EC2 provides ﬁve types of status checks: system, instance, attached EBS, application, and performance. System, instance, attached EBS, and performance status checks are managed by Amazon EC2. System, instance, and attached EBS status checks run on every instance. Performance status checks run on supported accelerated instance types. Application status checks are opt-in and monitor the HTTP or HTTPS responses of applications running on your instances. You can view the results of all status checks in the Amazon EC2 console, the AWS CLI, or the AWS SDKs. Status checks are performed every minute, returning a pass or a fail status. If all checks pass, the overall status of the instance is OK. If one or more checks fail, the overall status is impaired. System, instance, attached EBS, and performance status checks are managed by Amazon EC2 and cannot be disabled or deleted. Application status checks are opt-in; you create, associate, and manage them yourself. When a status check fails, the corresponding CloudWatch metric for status checks is incremented. For more information, see Status check metrics. You can use these metrics to create CloudWatch alarms that are triggered based on the result of the status checks. For example, you can create an alarm to warn you if status checks fail on a speciﬁc instance. For more information, see Create CloudWatch alarms for Amazon EC2 instances that fail status checks. You can also create an Amazon CloudWatch alarm that monitors an Amazon EC2 instance and automatically recovers the instance if it becomes impaired due to an underlying issue. For more information, see Automatic",
+        "reranker_score": 6.886213302612305,
+        "relevance": 0
+    },
+    {
+        "question_id": 2,
+        "question": "What should I check if my EC2 instance fails its status checks?",
+        "rank": 5,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3729,
+        "text": "Amazon Elastic Compute Cloud User Guide system or instance status check failures yourself, see Troubleshoot Amazon EC2 Linux instances with failed status checks. Console To view status checks 1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/. 2. In the navigation pane, choose Instances. 3. On the Instances page, the Status check column lists the operational status of each instance. 4. To view the status of a speciﬁc instance, select the instance, and then choose the Status and alarms tab. 5. To review the CloudWatch metrics for status checks, on the Status and alarms tab, expand Metrics to see the graphs for the following metrics: • Status check failed for system • Status check failed for instance • Status check failed for attached EBS • Status check failed for application • Status check failed for performance For more information, see the section called “Status check metrics”. AWS CLI To view status checks Use the describe-instance-status command. Example: Get the status of all running instances aws ec2 describe-instance-status Example: Get the status of all instances aws ec2 describe-instance-status --include-all-instances Status checks 3706",
+        "reranker_score": 6.884645462036133,
+        "relevance": 0
+    },
+    {
+        "question_id": 3,
+        "question": "How can I connect to an EC2 instance without using an SSH key pair?",
+        "rank": 1,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 1624,
+        "text": "use your own SSH key and connect to your instance from the SSH client of your choice while using the EC2 Instance Connect API. This enables you to beneﬁt from the EC2 Instance Connect capability to push a public key to the instance. This connection method works for instances with public and private IP addresses. Connect using a public IP and EC2 Instance Connect 1601",
+        "reranker_score": 7.782539367675781,
+        "relevance": 2
+    },
+    {
+        "question_id": 3,
+        "question": "How can I connect to an EC2 instance without using an SSH key pair?",
+        "rank": 2,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3442,
+        "text": "Amazon Elastic Compute Cloud User Guide Amazon EC2 key pairs and Amazon EC2 instances A key pair, consisting of a public key and a private key, is a set of security credentials that you use to prove your identity when connecting to an Amazon EC2 instance. For Linux instances, the private key allows you to securely SSH into your instance. For Windows instances, the private key is required to decrypt the administrator password, which you then use to connect to your instance. Amazon EC2 stores the public key on your instance, and you store the private key, as shown in the following diagram. It's important that you store your private key in a secure place because anyone who possesses your private key can connect to your instances that use the key pair. When you launch an instance, you can specify a key pair, so that you can connect to your instance using a method that requires a key pair. Depending on how you manage your security, you can specify the same key pair for all your instances or you can specify diﬀerent key pairs. For Linux instances, when your instance boots for the ﬁrst time, the public key that you speciﬁed at launch is placed on your Linux instance in an entry within ~/.ssh/authorized_keys. When you connect to your Linux instance using SSH, to log in you must specify the private key that corresponds to the public key. For more information about connecting to your EC2 instance, see Connect to your EC2 instance. Key pairs 3419",
+        "reranker_score": 7.020832538604736,
+        "relevance": 2
+    },
+    {
+        "question_id": 3,
+        "question": "How can I connect to an EC2 instance without using an SSH key pair?",
+        "rank": 3,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3917,
+        "text": "more information, see I've lost my private key. How can I connect to my instance?. 3. Connect to your instance using the new key pair. Error: User key not recognized by server If you use SSH to connect to your instance • Use ssh -vvv to get triple verbose debugging information while connecting: ssh -vvv -i path/key-pair-name.pem instance-user- name@ec2-203-0-113-25.compute-1.amazonaws.com Error: unable to load key ... Expecting: ANY PRIVATE KEY 3894",
+        "reranker_score": 6.999939918518066,
+        "relevance": 1
+    },
+    {
+        "question_id": 3,
+        "question": "How can I connect to an EC2 instance without using an SSH key pair?",
+        "rank": 4,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 1627,
+        "text": "Amazon Elastic Compute Cloud User Guide Amazon Linux You can uninstall EC2 Instance Connect on AL2023 and Amazon Linux 2 2.0.20190618 or later, where EC2 Instance Connect is preconﬁgured. To uninstall EC2 Instance Connect on an instance launched using Amazon Linux 1. Connect to your instance using SSH. Specify the SSH key pair you used for your instance when you launched it and the default username for the AL2023 or Amazon Linux 2 AMI, which is ec2-user. For example, the following ssh command connects to the instance with the public DNS name ec2-a-b-c-d.us-west-2.compute.amazonaws.com, using the key pair my_ec2_private_key.pem. $ ssh -i my_ec2_private_key.pem ec2-user@ec2-a-b-c-d.us- west-2.compute.amazonaws.com 2. Uninstall the ec2-instance-connect package using the yum command. [ec2-user ~]$ sudo yum remove ec2-instance-connect Ubuntu To uninstall EC2 Instance Connect on an instance launched using an Ubuntu AMI 1. Connect to your instance using SSH. Specify the SSH key pair you used for your instance when you launched it and the default username for the Ubuntu AMI, which is ubuntu. For example, the following ssh command connects to the instance with the public DNS name ec2-a-b-c-d.us-west-2.compute.amazonaws.com, using the key pair my_ec2_private_key.pem. $ ssh -i my_ec2_private_key.pem ubuntu@ec2-a-b-c-d.us- west-2.compute.amazonaws.com 2. Uninstall the ec2-instance-connect package using the apt-get command. ubuntu:~$ sudo apt-get remove ec2-instance-connect Connect using a public IP and EC2 Instance Connect 1604",
+        "reranker_score": 6.844685077667236,
+        "relevance": 1
+    },
+    {
+        "question_id": 3,
+        "question": "How can I connect to an EC2 instance without using an SSH key pair?",
+        "rank": 5,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 1565,
+        "text": "Amazon Elastic Compute Cloud User Guide Connect to your Linux instance using an SSH client You can use Secure Shell (SSH) to connect to your Linux instance from your local computer. For more information about other options, see Connect to your EC2 instance. Note If you receive an error while attempting to connect to your instance, make sure that your instance meets all of the SSH connection prerequisites. If it meets all of the prerequisites, and you're still not able to connect to your Linux instance, see Troubleshoot issues connecting to your Amazon EC2 Linux instance. Contents • SSH connection prerequisites • Connect to your Linux instance using an SSH client SSH connection prerequisites Before you can connect to your Linux instance using SSH, complete the following tasks. Complete the general prerequisites. • Check that your instance has passed its status checks. It can take a few minutes for an instance to be ready to accept connection requests. For more information, see View status checks. • Get the required instance details. • Locate the private key and set permissions. • (Optional) Get the instance ﬁngerprint. Allow inbound SSH traﬃc from your IP address. Ensure that the security group associated with your instance allows incoming SSH traﬃc from your IP address. For more information, see Rules to connect to instances from your computer. Install an SSH client on your local computer (if needed). Your local computer might have an SSH client installed by default. You can verify this by entering the following command in a terminal window. If your computer doesn't recognize the command, you must install an SSH client. Connect to your Linux instance using SSH 1542",
+        "reranker_score": 6.68876314163208,
+        "relevance": 0
+    },
+    {
+        "question_id": 4,
+        "question": "Why might an EC2 instance be unreachable even when it is running?",
+        "rank": 1,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 2987,
+        "text": "Amazon Elastic Compute Cloud User Guide Contents • Troubleshoot connectivity issues • Keep-alive mechanism • Register read timeout • Statistics • Driver error logs in syslog • Sub-optimal conﬁguration notiﬁcations Troubleshoot connectivity issues If you lose connectivity while enabling enhanced networking, the ena module might be incompatible with your instance's current running kernel. This can happen if you install the module for a speciﬁc kernel version (without dkms, or with an improperly conﬁgured dkms.conf ﬁle) and then your instance kernel is updated. If the instance kernel that is loaded at boot time does not have the ena module properly installed, your instance will not recognize the network adapter and your instance becomes unreachable. If you enable enhanced networking for a PV instance or AMI, this can also make your instance unreachable. If your instance becomes unreachable after enabling enhanced networking with ENA, you can disable the enaSupport attribute for your instance and it will fall back to the stock network adapter. To disable enhanced networking with ENA (EBS-backed instances) 1. From your local computer, stop the instance by using the Amazon EC2 console, the stop- instances command (AWS CLI), or the Stop-EC2Instance cmdlet (AWS Tools for PowerShell). 2. From your local computer, disable the enhanced networking attribute by using the modify-instance-attribute command with the --no-ena-support option or the Edit- EC2InstanceAttribute cmdlet with the -EnaSupport $false parameter. 3. From your local computer, start the instance using the Amazon EC2 console, the start- instances command, or the Start-EC2Instance cmdlet. 4. (Optional) Connect to your instance and try reinstalling the ena module with your current kernel version by following the steps in Enable enhanced networking with ENA on your EC2 instances. Elastic Network Adapter (ENA) 2964",
+        "reranker_score": 4.626369476318359,
+        "relevance": 1
+    },
+    {
+        "question_id": 4,
+        "question": "Why might an EC2 instance be unreachable even when it is running?",
+        "rank": 2,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3899,
+        "text": "Amazon Elastic Compute Cloud User Guide aws ec2 get-console-output --instance-id i-1234567890abcdef0 PowerShell To get console output Use the Get-EC2ConsoleOutput cmdlet. Get-EC2ConsoleOutput -InstanceId i-1234567890abcdef0 Capture a screenshot of an unreachable instance If you are unable to connect to your instance, you can capture a screenshot of your instance and view it as an image. The image can provide visibility as to the status of the instance, and allows for quicker troubleshooting. You can generate screenshots while the instance is running or after it has crashed. The image is generated in JPG format and is no larger than 100 kb. There is no data transfer cost for the screenshot. Limitations This feature is not supported for the following: • Bare metal instances (instances of type *.metal) • Instance is using an NVIDIA GRID driver • Instances powered by Arm-based Graviton processors • Windows instances on AWS Outposts • Windows instances on AWS Local Zones Region support This feature is not available in the following Regions: • Asia Paciﬁc (Thailand) • Mexico (Central) • GovCloud Regions Capture a screenshot of an unreachable instance 3876",
+        "reranker_score": 3.9928929805755615,
+        "relevance": 1
+    },
+    {
+        "question_id": 4,
+        "question": "Why might an EC2 instance be unreachable even when it is running?",
+        "rank": 3,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 2353,
+        "text": "Update EC2Conﬁg on an unreachable instance Use the following procedure to update the EC2Conﬁg service on a Windows Server instance that is inaccessible using Remote Desktop. Windows launch agents 2330",
+        "reranker_score": 3.2773678302764893,
+        "relevance": 1
+    },
+    {
+        "question_id": 4,
+        "question": "Why might an EC2 instance be unreachable even when it is running?",
+        "rank": 4,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 4014,
+        "text": "v2 agent is not running, troubleshoot the instance using the Instance Console Screenshot service. For more information, see Capture a screenshot of an unreachable instance. Reset password using EC2Launch v2 3991",
+        "reranker_score": 3.2095398902893066,
+        "relevance": 1
+    },
+    {
+        "question_id": 4,
+        "question": "Why might an EC2 instance be unreachable even when it is running?",
+        "rank": 5,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3897,
+        "text": "Amazon Elastic Compute Cloud User Guide Instances automatically launched or terminated Generally, the following behaviors mean that you've used Amazon EC2 Auto Scaling, EC2 Fleet, or Spot Fleet to scale your computing resources automatically based on criteria that you've deﬁned: • You terminate an instance and a new instance launches automatically. • You launch an instance and one of your instances terminates automatically. • You stop an instance and it terminates and a new instance launches automatically. To stop automatic scaling, ﬁnd the Auto Scaling group or the ﬂeet that is launching the instances and either set its capacity to 0 or delete it. Troubleshoot an unreachable Amazon EC2 instance The following information can help you troubleshoot unreachable Amazon EC2 instances. You can capture screenshots or access console output to help diagnose problems and determine if you should reboot your instance. For unreachable Windows instances, troubleshoot by reviewing screenshots returned by the service. Contents • Instance reboot • Instance console output • Capture a screenshot of an unreachable instance • Common screenshots to troubleshoot unreachable Windows instances • Instance recovery when a host computer fails • Instance appeared oﬄine and unexpectedly rebooted Instance reboot The ability to reboot instances that are otherwise unreachable is valuable for both troubleshooting and general instance management. Just as you can reset a computer by pressing the reset button, you can reset EC2 instances using the Amazon EC2 console, CLI, or API. For more information, see Reboot your Amazon EC2 instance. Instances automatically launched or terminated 3874",
+        "reranker_score": 2.943737506866455,
+        "relevance": 1
+    },
+    {
+        "question_id": 5,
+        "question": "How do I troubleshoot an EC2 security group that blocks SSH access?",
+        "rank": 1,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3666,
+        "text": "Amazon Elastic Compute Cloud User Guide c. Select the default security group to make sure that your EC2 instance can access your S3 ﬁle system. You can't access your EC2 instance by Secure Shell (SSH) using this security group. For access by SSH, you can later edit the default security group and add a rule to allow SSH, or add a new security group that allows SSH. You can use the following settings: i. Type: SSH ii. Protocol: TCP iii. Port Range: 22 iv. Source: Anywhere 0.0.0.0/0 4. Under Conﬁgure storage, do the following: a. Under File systems, choose S3 Files. b. Choose Add shared ﬁle system. c. For S3 ﬁle system, your ﬁle systems appear in the Availability Zone based on the subnet that you selected in your Network settings. Choose the S3 ﬁle system that you want to mount. If you don’t have any ﬁle systems, choose Create a new ﬁle system to create a new one. d. Enter a local mount path on your EC2 instance where you want to mount the ﬁle system (for example, /mnt/s3files). e. A command will be generated to mount the ﬁle system and add it to fstab. You can add this command to the User data ﬁeld under Advanced details. Your EC2 instance will then be conﬁgured to mount the S3 ﬁle system at launch and whenever it's rebooted. You can also run these commands in your EC2 instance after it is launched. 5. Under Advanced details, attach an instance proﬁle to your instance. Your IAM role must have permissions to mount the ﬁle system and access the S3 bucket. For more information about the required permissions, see IAM roles and policies in the Amazon S3 User Guide. 6. Choose Launch instance. After the instance launches, the required software utilities are",
+        "reranker_score": 5.894392967224121,
+        "relevance": 2
+    },
+    {
+        "question_id": 5,
+        "question": "How do I troubleshoot an EC2 security group that blocks SSH access?",
+        "rank": 2,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 382,
+        "text": "AWS Well-Architected Framework Framework 2. Verify that the IAM Roles associated with your EC2 instance proﬁles include the AmazonSSMManagedInstanceCore managed IAM policy. 3. Disable SSH, RDP, and other remote access services running on your instances. You can do this by running scripts conﬁgured in the user data section of your launch templates or by building customized AMIs with tools such as EC2 Image Builder. 4. Verify that the security group ingress rules applicable to your EC2 instances do not permit access on port 22/tcp (SSH) or port 3389/tcp (RDP). Implement detection and alerting on misconﬁgured security groups using services such as AWS Conﬁg. 5. Deﬁne appropriate automations, runbooks, and run commands in Systems Manager. Use IAM policies to deﬁne who can perform these actions and the conditions under which they are permitted. Test these automations thoroughly in a non-production environment. Invoke these automations when necessary, instead of interactively accessing the instance. 6. Use AWS Systems Manager Session Manager to provide interactive access to instances when necessary. Turn on session activity logging to maintain an audit trail in Amazon CloudWatch Logs or Amazon S3. Resources Related best practices: • REL08-BP04 Deploy using immutable infrastructure Related examples: • Replacing SSH access to reduce management and security overhead with AWS Systems Manager Related tools: • AWS Systems Manager Related videos: • Controlling User Session Access to Instances in AWS Systems Manager Session Manager Infrastructure protection 377",
+        "reranker_score": 4.651081085205078,
+        "relevance": 2
+    },
+    {
+        "question_id": 5,
+        "question": "How do I troubleshoot an EC2 security group that blocks SSH access?",
+        "rank": 3,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3464,
+        "text": "Amazon Elastic Compute Cloud User Guide • Amazon EC2 blocks traﬃc on port 25 by default. For more information, see Restriction on email sent using port 25. Console To create a security group 1. Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/. 2. In the navigation pane, choose Security Groups. 3. Choose Create security group. 4. Enter a descriptive name and brief description for the security group. You can't change the name and description of a security group after it is created. 5. For VPC, choose the VPC in which you'll run your Amazon EC2 instances. 6. (Optional) To add inbound rules, choose Inbound rules. For each rule, choose Add rule and specify the protocol, port, and source. For example, to allow SSH traﬃc, choose SSH for Type and specify the public IPv4 address of your computer or network for Source. 7. (Optional) To add outbound rules, choose Outbound rules. For each rule, choose Add rule and specify the protocol, port, and destination. Otherwise, you can keep the default rule, which allows all outbound traﬃc. 8. (Optional) To add a tag, choose Add new tag and enter the tag key and value. 9. Choose Create security group. AWS CLI To create a security group Use the following create-security-group command. aws ec2 create-security-group \\ --group-name my-security-group \\ --description \"my security group\" \\ --vpc-id vpc-1234567890abcdef0 For examples that add rules, see the section called “Conﬁgure security group rules”. PowerShell To create a security group Create a security group 3441",
+        "reranker_score": 4.591093063354492,
+        "relevance": 2
+    },
+    {
+        "question_id": 5,
+        "question": "How do I troubleshoot an EC2 security group that blocks SSH access?",
+        "rank": 4,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 2471,
+        "text": "Amazon Elastic Compute Cloud User Guide b. To connect to your instance by using SSH, you need a security group rule that authorizes SSH (Linux) or RDP (Windows) traﬃc from your computer’s public IPv4 address. By default, when you launch an instance, a new security group is created with a rule that allows inbound SSH traﬃc from anywhere. To make sure that only your IP address can connect to your instance, under Firewall (security groups), from the drop-down list next to the Allow SSH traﬃc from checkbox, choose My IP. c. To allow traﬃc from the internet to your instance, select the following checkboxes: • Allow HTTPs traﬃc from the internet • Allow HTTP traﬃc from the internet 8. In the Summary panel, review your instance conﬁguration and then choose Launch instance. 9. Choose View all instances to close the conﬁrmation page and return to the console. Your instance will ﬁrst be in a pending state, and will then go into the running state. If the instance fails to launch or the state immediately goes to terminated instead of running, see Troubleshoot Amazon EC2 instance launch issues. For more information about launching an instance, see Launch an EC2 instance using the launch instance wizard in the console. Option 3: Manually connect 2448",
+        "reranker_score": 4.254204750061035,
+        "relevance": 2
+    },
+    {
+        "question_id": 5,
+        "question": "How do I troubleshoot an EC2 security group that blocks SSH access?",
+        "rank": 5,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 1626,
+        "text": "Amazon Elastic Compute Cloud User Guide --instance-os-user ec2-user \\ --ssh-public-key file://my_key.pub 3. Connect to the instance using your private key Use the ssh command to connect to the instance using the private key before the public key is removed from the instance metadata (you have 60 seconds before it is removed). Specify the private key that corresponds to the public key, the default username for the AMI that you used to launch your instance, and the instance's public DNS name (if connecting over a private network, specify the private DNS name or IP address). Add the IdentitiesOnly=yes option to ensure that only the ﬁles in the ssh conﬁg and the speciﬁed key are used for the connection. ssh -o \"IdentitiesOnly=yes\" -i my_key ec2- user@ec2-198-51-100-1.compute-1.amazonaws.com The following example uses timeout 3600 to set your SSH session to terminate after 1 hour. Processes started during the session may continue running on your instance after the session terminates. timeout 3600 ssh -o “IdentitiesOnly=yes” -i my_key ec2- user@ec2-198-51-100-1.compute-1.amazonaws.com Troubleshoot If you receive an error while attempting to connect to your instance, see the following: • Troubleshoot issues connecting to your Amazon EC2 Linux instance • How do I troubleshoot issues connecting to my EC2 instance using EC2 Instance Connect? Uninstall EC2 Instance Connect To disable EC2 Instance Connect, connect to your Linux instance and uninstall the ec2-instance- connect package that is installed on the OS. If the sshd conﬁguration matches what it was set to when you installed EC2 Instance Connect, uninstalling ec2-instance-connect also removes the sshd conﬁguration. If you modiﬁed the sshd conﬁguration after installing EC2 Instance Connect, you must update it manually. Connect using a public IP and EC2 Instance Connect 1603",
+        "reranker_score": 3.8051838874816895,
+        "relevance": 2
+    },
+    {
+        "question_id": 6,
+        "question": "What happens if an EC2 instance's private key is lost?",
+        "rank": 1,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3443,
+        "text": "Amazon Elastic Compute Cloud User Guide Important Because Amazon EC2 doesn't keep a copy of your private key, there is no way to recover a private key if you lose it. However, there can still be a way to connect to instances for which you've lost the private key. For more information, see I've lost my private key. How can I connect to my instance? As an alternative to key pairs, you can use AWS Systems Manager Session Manager to connect to your instance with an interactive browser-based shell or the AWS Command Line Interface (AWS CLI). Contents • Create a key pair for your Amazon EC2 instance • Describe your key pairs • Delete your key pair • Add or replace a public key on your Linux instance • Verify the ﬁngerprint of your key pair Create a key pair for your Amazon EC2 instance You can use Amazon EC2 to create your key pairs, or you can use a third-party tool to create your key pairs, and then import them to Amazon EC2. Amazon EC2 supports 2048-bit SSH-2 RSA keys for Linux and Windows instances. Amazon EC2 also supports ED25519 keys for Linux instances. For instructions on how to connect to your instance after you have created a key pair, see the section called “Connect to your Linux instance using SSH” and the section called “Connect to your Windows instance using RDP”. Contents • Create a key pair using Amazon EC2 • Create a key pair using AWS CloudFormation • Create a key pair using a third-party tool and import the public key to Amazon EC2 Create a key pair 3420",
+        "reranker_score": 6.446043968200684,
+        "relevance": 2
+    },
+    {
+        "question_id": 6,
+        "question": "What happens if an EC2 instance's private key is lost?",
+        "rank": 2,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 4013,
+        "text": "Amazon Elastic Compute Cloud User Guide These procedures also describe how to connect to an instance if you lost the key pair that was used to create the instance. Amazon EC2 uses a public key to encrypt a piece of data, such as a password, and a private key to decrypt the data. The public and private keys are known as a key pair. With Windows instances, you use a key pair to obtain the administrator password and then log in using RDP. Note If you have disabled the local administrator account on the instance and your instance is conﬁgured for Systems Manager, you can also re-enable and reset your local administrator password by using EC2Rescue and Run Command. For more information, see Use EC2Rescue for Windows Server with Systems Manager Run Command. Contents • Reset Windows admin password for EC2 instance using EC2Launch v2 • Reset Windows admin password for EC2 instance using EC2Launch • Reset Windows admin password for EC2 instance using EC2Conﬁg Reset Windows admin password for EC2 instance using EC2Launch v2 If you have lost your Windows administrator password and are using a supported Windows AMI that includes the EC2Launch v2 agent, you can use EC2Launch v2 to generate a new password. If you are using a Windows Server 2016 or later AMI that does not include the EC2Launch v2 agent, see Reset Windows admin password for EC2 instance using EC2Launch. If you are using a Windows Server AMI earlier than Windows Server 2016 that does not include the EC2Launch v2 agent, see Reset Windows admin password for EC2 instance using EC2Conﬁg. Note If you have disabled the local administrator account on the instance and your instance is conﬁgured for Systems Manager, you can also re-enable and reset your local administrator password by using EC2Rescue and",
+        "reranker_score": 5.569879055023193,
+        "relevance": 1
+    },
+    {
+        "question_id": 6,
+        "question": "What happens if an EC2 instance's private key is lost?",
+        "rank": 3,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3929,
+        "text": "Amazon Elastic Compute Cloud User Guide This procedure is only supported for instances with EBS root volumes. If the instance has an instance store root volume, you cannot use this procedure to regain access to your instance; you must have the private key to connect to the instance. To determine the root volume type of your instance, open the Amazon EC2 console, choose Instances, select the instance, choose the Storage tab, and in the Root device details section, check the value of Root device type. The value is either EBS or INSTANCE-STORE. In addition to the following steps, there are other ways to connect to your Linux instance if you lose your private key. For more information, see How can I connect to my Amazon EC2 instance if I lost my SSH key pair after its initial launch? Steps for connecting to an EBS-backed instance with a diﬀerent key pair • Step 1: Create a new key pair • Step 2: Get information about the original instance and its root volume • Step 3: Stop the original instance • Step 4: Launch a temporary instance • Step 5: Detach the root volume from the original instance and attach it to the temporary instance • Step 6: Add the new public key to authorized_keys on the original volume mounted to the temporary instance • Step 7: Unmount and detach the original volume from the temporary instance, and reattach it to the original instance • Step 8: Connect to the original instance using the new key pair • Step 9: Clean up Step 1: Create a new key pair Create a new key pair using either the Amazon EC2 console or a third-party tool. If you want to name your new key pair exactly the same as the lost private key, you",
+        "reranker_score": 5.292435646057129,
+        "relevance": 2
+    },
+    {
+        "question_id": 6,
+        "question": "What happens if an EC2 instance's private key is lost?",
+        "rank": 4,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 3911,
+        "text": "Amazon Elastic Compute Cloud User Guide Note If your workload or application is unresponsive, check whether it's running on the instance. If it's not, start it manually. To prevent this issue in the future, implement a recovery plan to ensure your workload or application functions properly after instance recovery. Troubleshoot issues connecting to your Amazon EC2 Linux instance The following information and common errors can help you troubleshoot connecting to your Linux instance. Connection issues • Common causes for connection issues • Error connecting to your instance: Connection timed out • Error: unable to load key ... Expecting: ANY PRIVATE KEY • Error: User key not recognized by server • Error: Permission denied or connection closed by [instance] port 22 • Error: Unprotected private key ﬁle • Error: Private key must begin with \"-----BEGIN RSA PRIVATE KEY-----\" and end with \"-----END RSA PRIVATE KEY-----\" • Error: Host key veriﬁcation failed • Error: Server refused our key or No supported authentication methods available • Cannot ping instance • Error: Server unexpectedly closed network connection • Error: Host key validation failed for EC2 Instance Connect • Can't connect to Ubuntu instance using EC2 Instance Connect • I've lost my private key. How can I connect to my instance? Linux instance SSH issues 3888",
+        "reranker_score": 5.029648303985596,
+        "relevance": 2
+    },
+    {
+        "question_id": 6,
+        "question": "What happens if an EC2 instance's private key is lost?",
+        "rank": 5,
+        "source": "aws-ec2-ssh-troubleshooting.pdf",
+        "page": 4025,
+        "text": "Select the instance that requires a password reset and choose Instance state, Stop instance. After the status of the instance changes to Stopped, continue with the next step. 4. (Optional) If you have the private key that you speciﬁed when you launched this instance, continue with the next step. Otherwise, use the following steps to replace the instance with a new instance that you launch with a new key pair. a. Create a new key pair using the Amazon EC2 console. To give your new key pair the same name as the one for which you lost the private key, you must ﬁrst delete the existing key pair. Reset password using EC2Conﬁg 4002",
+        "reranker_score": 4.984009742736816,
+        "relevance": 2
+    },
+    {
+        "question_id": 7,
+        "question": "What is the AWS Well-Architected Framework?",
+        "rank": 1,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 71,
+        "text": "AWS Well-Architected Framework Framework Conclusion The AWS Well-Architected Framework provides architectural best practices across the six pillars for designing and operating reliable, secure, eﬃcient, cost-eﬀective, and sustainable systems in the cloud. The Framework provides a set of questions that allows you to review an existing or proposed architecture. It also provides a set of AWS best practices for each pillar. Using the Framework in your architecture will help you produce stable and eﬃcient systems, which allow you to focus on your functional requirements. 66",
+        "reranker_score": 9.841041564941406,
+        "relevance": 2
+    },
+    {
+        "question_id": 7,
+        "question": "What is the AWS Well-Architected Framework?",
+        "rank": 2,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 7,
+        "text": "AWS Well-Architected Framework Framework AWS also provides a service for reviewing your workloads at no charge. The AWS Well-Architected Tool (AWS WA Tool) is a service in the cloud that provides a consistent process for you to review and measure your architecture using the AWS Well-Architected Framework. The AWS WA Tool provides recommendations for making your workloads more reliable, secure, eﬃcient, and cost- eﬀective. To help you apply best practices, we have created AWS Well-Architected Labs, which provides you with a repository of code and documentation to give you hands-on experience implementing best practices. We also have teamed up with select AWS Partner Network (APN) Partners, who are members of the AWS Well-Architected Partner program. These AWS Partners have deep AWS knowledge, and can help you review and improve your workloads. Deﬁnitions Every day, experts at AWS assist customers in architecting systems to take advantage of best practices in the cloud. We work with you on making architectural trade-oﬀs as your designs evolve. As you deploy these systems into live environments, we learn how well these systems perform and the consequences of those trade-oﬀs. Based on what we have learned, we have created the AWS Well-Architected Framework, which provides a consistent set of best practices for customers and partners to evaluate architectures, and provides a set of questions you can use to evaluate how well an architecture is aligned to AWS best practices. The AWS Well-Architected Framework is based on six pillars — operational excellence, security, reliability, performance eﬃciency, cost optimization, and sustainability. Table 1. The pillars of the AWS Well-Architected Framework Name Description Operational excellence The ability to support development and run workloads eﬀectively, gain insight into their operations, and to continuously improve supporting processes and procedures to deliver business value. Security The security pillar describes how to take",
+        "reranker_score": 9.367227554321289,
+        "relevance": 2
+    },
+    {
+        "question_id": 7,
+        "question": "What is the AWS Well-Architected Framework?",
+        "rank": 3,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 6,
+        "text": "AWS Well-Architected Framework Framework AWS Well-Architected Framework v13 Publication date: November 6, 2024 (Document revisions) The AWS Well-Architected Framework helps you understand the pros and cons of decisions you make while building systems on AWS. By using the Framework you will learn architectural best practices for designing and operating reliable, secure, eﬃcient, cost-eﬀective, and sustainable systems in the cloud. Introduction The AWS Well-Architected Framework helps you understand the pros and cons of decisions you make while building systems on AWS. Using the Framework helps you learn architectural best practices for designing and operating secure, reliable, eﬃcient, cost-eﬀective, and sustainable workloads in the AWS Cloud. It provides a way for you to consistently measure your architectures against best practices and identify areas for improvement. The process for reviewing an architecture is a constructive conversation about architectural decisions, and is not an audit mechanism. We believe that having well-architected systems greatly increases the likelihood of business success. AWS Solutions Architects have years of experience architecting solutions across a wide variety of business verticals and use cases. We have helped design and review thousands of customers’ architectures on AWS. From this experience, we have identiﬁed best practices and core strategies for architecting systems in the cloud. The AWS Well-Architected Framework documents a set of foundational questions that help you to understand if a speciﬁc architecture aligns well with cloud best practices. The framework provides a consistent approach to evaluating systems against the qualities you expect from modern cloud- based systems, and the remediation that would be required to achieve those qualities. As AWS continues to evolve, and we continue to learn more from working with our customers, we will continue to reﬁne the deﬁnition of well-architected. This framework is intended for those in technology roles, such as chief technology oﬃcers (CTOs), architects, developers,",
+        "reranker_score": 8.571517944335938,
+        "relevance": 2
+    },
+    {
+        "question_id": 7,
+        "question": "What is the AWS Well-Architected Framework?",
+        "rank": 4,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 46,
+        "text": "AWS Well-Architected Framework Framework Take a data-driven approach to building a high-performance architecture. Gather data on all aspects of the architecture, from the high-level design to the selection and conﬁguration of resource types. Reviewing your choices on a regular basis validates that you are taking advantage of the continually evolving AWS Cloud. Monitoring veriﬁes that you are aware of any deviance from expected performance. Make trade-oﬀs in your architecture to improve performance, such as using compression or caching, or relaxing consistency requirements. Best practices Topics • Architecture selection • Compute and hardware • Data management • Networking and content delivery • Process and culture Architecture selection The optimal solution for a particular workload varies, and solutions often combine multiple approaches. Well-Architected workloads use multiple solutions and allow diﬀerent features to improve performance. AWS resources are available in many types and conﬁgurations, which makes it easier to ﬁnd an approach that closely matches your needs. You can also ﬁnd options that are not easily achievable with on-premises infrastructure. For example, a managed service such as Amazon DynamoDB provides a fully managed NoSQL database with single-digit millisecond latency at any scale. The following question focuses on these considerations for performance eﬃciency. (For a list of performance eﬃciency questions and best practices, see the Appendix.). PERF 1: How do you select appropriate cloud resources and architecture patterns for your workload? Often, multiple approaches are required for more eﬀective performance across a workload. Well-Architected systems use multiple solutions and features to improve performance. Best practices 41",
+        "reranker_score": 8.322397232055664,
+        "relevance": 2
+    },
+    {
+        "question_id": 7,
+        "question": "What is the AWS Well-Architected Framework?",
+        "rank": 5,
+        "source": "aws-reliability-pillar.pdf",
+        "page": 7,
+        "text": "Reliability Pillar AWS Well-Architected Framework Reliability Pillar - AWS Well-Architected Framework Publication date: November 6, 2024 (Document revisions) The focus of this paper is the reliability pillar of the AWS Well-Architected Framework. It provides guidance to help customers apply best practices in the design, delivery, and maintenance of Amazon Web Services (AWS) environments. Introduction The AWS Well-Architected Framework helps you understand the pros and cons of decisions you make while building workloads on AWS. By using the Framework you will learn architectural best practices for designing and operating reliable, secure, eﬃcient, cost-eﬀective, and sustainable workloads in the cloud. It provides a way to consistently measure your architectures against best practices and identify areas for improvement. We believe that having well-architected workload greatly increases the likelihood of business success. The AWS Well-Architected Framework is based on six pillars: • Operational Excellence • Security • Reliability • Performance Eﬃciency • Cost Optimization • Sustainability This paper focuses on the reliability pillar and how to apply it to your solutions. Achieving reliability can be challenging in traditional on-premises environments due to single points of failure, lack of automation, and lack of elasticity. By adopting the practices in this paper you will build architectures that have strong foundations, resilient architecture, consistent change management, and proven failure recovery processes. This paper is intended for those in technology roles, such as chief technology oﬃcers (CTOs), architects, developers, and operations team members. After reading this paper, you will understand AWS best practices and strategies to use when designing cloud architectures for reliability. This Introduction 1",
+        "reranker_score": 8.088211059570312,
+        "relevance": 1
+    },
+    {
+        "question_id": 8,
+        "question": "What are the main principles of the AWS Security Pillar?",
+        "rank": 1,
+        "source": "aws-security-pillar.pdf",
+        "page": 8,
+        "text": "Security Pillar AWS Well-Architected Framework Security foundations The security pillar describes how to take advantage of cloud technologies to protect data, systems, and assets in a way that can improve your security posture. This paper provides in-depth, best- practice guidance for architecting secure workloads on AWS. Design principles In the cloud, there are a number of principles that can help you strengthen your workload security: • Implement a strong identity foundation: Implement the principle of least privilege and enforce separation of duties with appropriate authorization for each interaction with your AWS resources. Centralize identity management, and aim to eliminate reliance on long-term static credentials. • Maintain traceability: Monitor, alert, and audit actions and changes to your environment in real time. Integrate log and metric collection with systems to automatically investigate and take action. • Apply security at all layers: Apply a defense in depth approach with multiple security controls. Apply to all layers (for example, edge of network, VPC, load balancing, every instance and compute service, operating system, application, and code). • Automate security best practices: Automated software-based security mechanisms improve your ability to securely scale more rapidly and cost-eﬀectively. Create secure architectures, including the implementation of controls that are deﬁned and managed as code in version- controlled templates. • Protect data in transit and at rest: Classify your data into sensitivity levels and use mechanisms, such as encryption, tokenization, and access control where appropriate. • Keep people away from data: Use mechanisms and tools to reduce or eliminate the need for direct access or manual processing of data. This reduces the risk of mishandling or modiﬁcation and human error when handling sensitive data. • Prepare for security events: Prepare for an incident by having incident management and investigation policy and processes that align to your organizational requirements. Run incident",
+        "reranker_score": 7.541670322418213,
+        "relevance": 2
+    },
+    {
+        "question_id": 8,
+        "question": "What are the main principles of the AWS Security Pillar?",
+        "rank": 2,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 37,
+        "text": "AWS Well-Architected Framework Framework • AWS Compliance • AWS Security Blog • AWS Security Maturity Model Whitepaper • Security Pillar • AWS Security Overview • AWS Risk and Compliance Video • AWS Security State of the Union • Shared Responsibility Overview Reliability The Reliability pillar encompasses the ability of a workload to perform its intended function correctly and consistently when it’s expected to. This includes the ability to operate and test the workload through its total lifecycle. This paper provides in-depth, best practice guidance for implementing reliable workloads on AWS. The reliability pillar provides an overview of design principles, best practices, and questions. You can ﬁnd prescriptive guidance on implementation in the Reliability Pillar whitepaper. Topics • Design principles • Deﬁnition • Best practices • Resources Design principles There are ﬁve design principles for reliability in the cloud: Reliability 32",
+        "reranker_score": 5.712676048278809,
+        "relevance": 1
+    },
+    {
+        "question_id": 8,
+        "question": "What are the main principles of the AWS Security Pillar?",
+        "rank": 3,
+        "source": "aws-security-pillar.pdf",
+        "page": 232,
+        "text": "Security Pillar AWS Well-Architected Framework Conclusion Security is an ongoing eﬀort. When incidents occur, they should be treated as opportunities to improve the security of the architecture. Having strong identity controls, automating responses to security events, protecting infrastructure at multiple levels, and managing well-classiﬁed data with encryption provides defense in depth that every organization should implement. This eﬀort is easier thanks to the programmatic functions and AWS features and services discussed in this paper. AWS strives to help you build and operate architectures that protect information, systems, and assets while delivering business value. 226",
+        "reranker_score": 5.343372344970703,
+        "relevance": 0
+    },
+    {
+        "question_id": 8,
+        "question": "What are the main principles of the AWS Security Pillar?",
+        "rank": 4,
+        "source": "aws-security-pillar.pdf",
+        "page": 227,
+        "text": "Security Pillar AWS Well-Architected Framework SEC11-BP07 Regularly assess security properties of the pipelines Apply the principles of the Well-Architected Security Pillar to your pipelines, with particular attention to the separation of permissions. Regularly assess the security properties of your pipeline infrastructure. Eﬀectively managing the security of the pipelines allows you to deliver the security of the software that passes through the pipelines. Desired outcome: The pipelines you use to build and deploy your software follow the same recommended practices as any other workload in your environment. The tests that you implement in your pipelines are not editable by the teams who use them. You give the pipelines only the permissions needed for the deployments they are doing using temporary credentials. You implement safeguards to prevent pipelines from deploying to the wrong environments. You conﬁgure your pipelines to emit state so that the integrity of your build environments can be validated. Common anti-patterns: • Security tests that can be bypassed by builders. • Overly broad permissions for deployment pipelines. • Pipelines not being conﬁgured to validate inputs. • Not regularly reviewing the permissions associated with your CI/CD infrastructure. • Use of long-term or hardcoded credentials. Beneﬁts of establishing this best practice: • Greater conﬁdence in the integrity of the software that is built and deployed through the pipelines. • Ability to stop a deployment when there is suspicious activity. Level of risk exposed if this best practice is not established: High Implementation guidance Your deployment pipelines are a critical component of your software development lifecycle and should follow the same security principles and practices as any other workload in your SEC11-BP07 Regularly assess security properties of the pipelines 221",
+        "reranker_score": 4.691075325012207,
+        "relevance": 0
+    },
+    {
+        "question_id": 8,
+        "question": "What are the main principles of the AWS Security Pillar?",
+        "rank": 5,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 26,
+        "text": "AWS Well-Architected Framework Framework • Deﬁnition • Best practices • Resources Design principles In the cloud, there are a number of principles that can help you strengthen your workload security: • Implement a strong identity foundation: Implement the principle of least privilege and enforce separation of duties with appropriate authorization for each interaction with your AWS resources. Centralize identity management, and aim to eliminate reliance on long-term static credentials. • Maintain traceability: Monitor, alert, and audit actions and changes to your environment in real time. Integrate log and metric collection with systems to automatically investigate and take action. • Apply security at all layers: Apply a defense in depth approach with multiple security controls. Apply to all layers (for example, edge of network, VPC, load balancing, every instance and compute service, operating system, application, and code). • Automate security best practices: Automated software-based security mechanisms improve your ability to securely scale more rapidly and cost-eﬀectively. Create secure architectures, including the implementation of controls that are deﬁned and managed as code in version- controlled templates. • Protect data in transit and at rest: Classify your data into sensitivity levels and use mechanisms, such as encryption, tokenization, and access control where appropriate. • Keep people away from data: Use mechanisms and tools to reduce or eliminate the need for direct access or manual processing of data. This reduces the risk of mishandling or modiﬁcation and human error when handling sensitive data. • Prepare for security events: Prepare for an incident by having incident management and investigation policy and processes that align to your organizational requirements. Run incident response simulations and use tools with automation to increase your speed for detection, investigation, and recovery. Deﬁnition There are seven best practice areas for security in the cloud: Design principles 21",
+        "reranker_score": 4.457498550415039,
+        "relevance": 1
+    },
+    {
+        "question_id": 9,
+        "question": "How does the AWS Reliability Pillar help design reliable workloads?",
+        "rank": 1,
+        "source": "aws-reliability-pillar.pdf",
+        "page": 9,
+        "text": "Reliability Pillar AWS Well-Architected Framework Reliability The reliability pillar encompasses the ability of a workload to perform its intended function correctly and consistently when it’s expected to. This includes the ability to operate and test the workload through its total lifecycle. This paper provides in-depth, best practice guidance for implementing reliable workloads on AWS. Topics • Shared Responsibility Model for Resiliency • Design principles • Deﬁnitions • Understanding availability needs Shared Responsibility Model for Resiliency Resiliency is a shared responsibility between AWS and you. It is important that you understand how disaster recovery (DR) and availability, as part of resiliency, operate under this shared model. AWS responsibility - Resiliency of the cloud AWS is responsible for resiliency of the infrastructure that runs all of the services oﬀered in the AWS Cloud. This infrastructure comprises the hardware, software, networking, and facilities that run AWS Cloud services. AWS uses commercially reasonable eﬀorts to make these AWS Cloud services available, ensuring service availability meets or exceeds AWS Service Level Agreements (SLAs). The AWS Global Cloud Infrastructure is designed to allow customers to build highly resilient workload architectures. Each AWS Region is fully isolated and consists of multiple Availability Zones, which are physically isolated partitions of infrastructure. Availability Zones isolate faults that could impact workload resilience, preventing them from impacting other zones in the Region. But at the same time, all zones in an AWS Region are interconnected with high-bandwidth, low- latency networking, over fully redundant, dedicated metro ﬁber providing high-throughput, low-latency networking between zones. All traﬃc between zones is encrypted. The network performance is suﬃcient to accomplish synchronous replication between zones. When an application is partitioned across AZs, companies are better isolated and protected from issues such as power outages, lightning strikes, tornadoes, hurricanes, and more. Shared Responsibility Model for Resiliency 3",
+        "reranker_score": 8.176300048828125,
+        "relevance": 1
+    },
+    {
+        "question_id": 9,
+        "question": "How does the AWS Reliability Pillar help design reliable workloads?",
+        "rank": 2,
+        "source": "aws-reliability-pillar.pdf",
+        "page": 7,
+        "text": "Reliability Pillar AWS Well-Architected Framework Reliability Pillar - AWS Well-Architected Framework Publication date: November 6, 2024 (Document revisions) The focus of this paper is the reliability pillar of the AWS Well-Architected Framework. It provides guidance to help customers apply best practices in the design, delivery, and maintenance of Amazon Web Services (AWS) environments. Introduction The AWS Well-Architected Framework helps you understand the pros and cons of decisions you make while building workloads on AWS. By using the Framework you will learn architectural best practices for designing and operating reliable, secure, eﬃcient, cost-eﬀective, and sustainable workloads in the cloud. It provides a way to consistently measure your architectures against best practices and identify areas for improvement. We believe that having well-architected workload greatly increases the likelihood of business success. The AWS Well-Architected Framework is based on six pillars: • Operational Excellence • Security • Reliability • Performance Eﬃciency • Cost Optimization • Sustainability This paper focuses on the reliability pillar and how to apply it to your solutions. Achieving reliability can be challenging in traditional on-premises environments due to single points of failure, lack of automation, and lack of elasticity. By adopting the practices in this paper you will build architectures that have strong foundations, resilient architecture, consistent change management, and proven failure recovery processes. This paper is intended for those in technology roles, such as chief technology oﬃcers (CTOs), architects, developers, and operations team members. After reading this paper, you will understand AWS best practices and strategies to use when designing cloud architectures for reliability. This Introduction 1",
+        "reranker_score": 8.015981674194336,
+        "relevance": 2
+    },
+    {
+        "question_id": 9,
+        "question": "How does the AWS Reliability Pillar help design reliable workloads?",
+        "rank": 3,
+        "source": "aws-reliability-pillar.pdf",
+        "page": 62,
+        "text": "Reliability Pillar AWS Well-Architected Framework Workload architecture A reliable workload starts with upfront design decisions for both software and infrastructure. Your architecture choices will impact your workload behavior across all six Well-Architected pillars. For reliability, there are speciﬁc patterns you must follow. The following sections explain best practices to use with these patterns for reliability. Topics • Design your workload service architecture • Design interactions in a distributed system to prevent failures • Design interactions in a distributed system to mitigate or withstand failures Design your workload service architecture Build highly scalable and reliable workloads using a service-oriented architecture (SOA) or a microservices architecture. Service-oriented architecture (SOA) is the practice of making software components reusable via service interfaces. Microservices architecture goes further to make components smaller and simpler. Service-oriented architecture (SOA) interfaces use common communication standards so that they can be rapidly incorporated into new workloads. SOA replaced the practice of building monolith architectures, which consisted of interdependent, indivisible units. At AWS, we have always used SOA, but have now embraced building our systems using microservices. While microservices have several attractive qualities, the most important beneﬁt for availability is that microservices are smaller and simpler. They allow you to diﬀerentiate the availability required of diﬀerent services, and thereby focus investments more speciﬁcally to the microservices that have the greatest availability needs. For example, to deliver product information pages on Amazon.com (“detail pages”), hundreds of microservices are invoked to build discrete portions of the page. While there are a few services that must be available to provide the price and the product details, the vast majority of content on the page can simply be excluded if the service isn’t available. Even such things as photos and reviews are not required to provide an experience where a customer can buy a product.",
+        "reranker_score": 7.720380783081055,
+        "relevance": 2
+    },
+    {
+        "question_id": 9,
+        "question": "How does the AWS Reliability Pillar help design reliable workloads?",
+        "rank": 4,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 37,
+        "text": "AWS Well-Architected Framework Framework • AWS Compliance • AWS Security Blog • AWS Security Maturity Model Whitepaper • Security Pillar • AWS Security Overview • AWS Risk and Compliance Video • AWS Security State of the Union • Shared Responsibility Overview Reliability The Reliability pillar encompasses the ability of a workload to perform its intended function correctly and consistently when it’s expected to. This includes the ability to operate and test the workload through its total lifecycle. This paper provides in-depth, best practice guidance for implementing reliable workloads on AWS. The reliability pillar provides an overview of design principles, best practices, and questions. You can ﬁnd prescriptive guidance on implementation in the Reliability Pillar whitepaper. Topics • Design principles • Deﬁnition • Best practices • Resources Design principles There are ﬁve design principles for reliability in the cloud: Reliability 32",
+        "reranker_score": 7.476655960083008,
+        "relevance": 0
+    },
+    {
+        "question_id": 9,
+        "question": "How does the AWS Reliability Pillar help design reliable workloads?",
+        "rank": 5,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 8,
+        "text": "AWS Well-Architected Framework Framework Name Description data, systems, and assets in a way that can improve your security posture. Reliability The reliability pillar encompasses the ability of a workload to perform its intended function correctly and consistently when it’s expected to. This includes the ability to operate and test the workload through its total lifecycle . This paper provides in-depth, best practice guidance for implementing reliable workloads on AWS. Performance eﬃciency The ability to use computing resources eﬃciently to meet system requirements, and to maintain that eﬃciency as demand changes and technologies evolve. Cost optimization The ability to run systems to deliver business value at the lowest price point. Sustainability The ability to continually improve sustainab ility impacts by reducing energy consumption and increasing eﬃciency across all component s of a workload by maximizing the beneﬁts from the provisioned resources and minimizin g the total resources required. In the AWS Well-Architected Framework, we use these terms: • A component is the code, conﬁguration, and AWS Resources that together deliver against a requirement. A component is often the unit of technical ownership, and is decoupled from other components. • The term workload is used to identify a set of components that together deliver business value. A workload is usually the level of detail that business and technology leaders communicate about. Deﬁnitions 3",
+        "reranker_score": 7.139214515686035,
+        "relevance": 1
+    },
+    {
+        "question_id": 10,
+        "question": "How can AWS security best practices reduce risks in cloud workloads?",
+        "rank": 1,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 26,
+        "text": "AWS Well-Architected Framework Framework • Deﬁnition • Best practices • Resources Design principles In the cloud, there are a number of principles that can help you strengthen your workload security: • Implement a strong identity foundation: Implement the principle of least privilege and enforce separation of duties with appropriate authorization for each interaction with your AWS resources. Centralize identity management, and aim to eliminate reliance on long-term static credentials. • Maintain traceability: Monitor, alert, and audit actions and changes to your environment in real time. Integrate log and metric collection with systems to automatically investigate and take action. • Apply security at all layers: Apply a defense in depth approach with multiple security controls. Apply to all layers (for example, edge of network, VPC, load balancing, every instance and compute service, operating system, application, and code). • Automate security best practices: Automated software-based security mechanisms improve your ability to securely scale more rapidly and cost-eﬀectively. Create secure architectures, including the implementation of controls that are deﬁned and managed as code in version- controlled templates. • Protect data in transit and at rest: Classify your data into sensitivity levels and use mechanisms, such as encryption, tokenization, and access control where appropriate. • Keep people away from data: Use mechanisms and tools to reduce or eliminate the need for direct access or manual processing of data. This reduces the risk of mishandling or modiﬁcation and human error when handling sensitive data. • Prepare for security events: Prepare for an incident by having incident management and investigation policy and processes that align to your organizational requirements. Run incident response simulations and use tools with automation to increase your speed for detection, investigation, and recovery. Deﬁnition There are seven best practice areas for security in the cloud: Design principles 21",
+        "reranker_score": 7.480624198913574,
+        "relevance": 1
+    },
+    {
+        "question_id": 10,
+        "question": "How can AWS security best practices reduce risks in cloud workloads?",
+        "rank": 2,
+        "source": "aws-security-pillar.pdf",
+        "page": 8,
+        "text": "Security Pillar AWS Well-Architected Framework Security foundations The security pillar describes how to take advantage of cloud technologies to protect data, systems, and assets in a way that can improve your security posture. This paper provides in-depth, best- practice guidance for architecting secure workloads on AWS. Design principles In the cloud, there are a number of principles that can help you strengthen your workload security: • Implement a strong identity foundation: Implement the principle of least privilege and enforce separation of duties with appropriate authorization for each interaction with your AWS resources. Centralize identity management, and aim to eliminate reliance on long-term static credentials. • Maintain traceability: Monitor, alert, and audit actions and changes to your environment in real time. Integrate log and metric collection with systems to automatically investigate and take action. • Apply security at all layers: Apply a defense in depth approach with multiple security controls. Apply to all layers (for example, edge of network, VPC, load balancing, every instance and compute service, operating system, application, and code). • Automate security best practices: Automated software-based security mechanisms improve your ability to securely scale more rapidly and cost-eﬀectively. Create secure architectures, including the implementation of controls that are deﬁned and managed as code in version- controlled templates. • Protect data in transit and at rest: Classify your data into sensitivity levels and use mechanisms, such as encryption, tokenization, and access control where appropriate. • Keep people away from data: Use mechanisms and tools to reduce or eliminate the need for direct access or manual processing of data. This reduces the risk of mishandling or modiﬁcation and human error when handling sensitive data. • Prepare for security events: Prepare for an incident by having incident management and investigation policy and processes that align to your organizational requirements. Run incident",
+        "reranker_score": 7.118355751037598,
+        "relevance": 2
+    },
+    {
+        "question_id": 10,
+        "question": "How can AWS security best practices reduce risks in cloud workloads?",
+        "rank": 3,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 279,
+        "text": "AWS Well-Architected Framework Framework SEC01-BP05 Reduce security management scope Determine if you can reduce your security scope by using AWS services that shift management of certain controls to AWS (managed services). These services can help reduce your security maintenance tasks, such as infrastructure provisioning, software setup, patching, or backups. Desired outcome: You consider the scope of your security management when selecting AWS services for your workload. The cost of management overhead and maintenance tasks (the total cost of ownership, or TCO) is weighed against the cost of the services you select, in addition to other Well-Architected considerations. You incorporate AWS control and compliance documentation into your control evaluation and veriﬁcation procedures. Common anti-patterns: • Deploying workloads without thoroughly understanding the shared responsibility model for the services you select. • Hosting databases and other technologies on virtual machines without having evaluated a managed service equivalent. • Not including security management tasks into the total cost of ownership of hosting technologies on virtual machines when compared to managed service options. Beneﬁts of establishing this best practice: Using managed services can reduce your overall burden of managing operational security controls, which can reduce your security risks and total cost of ownership. Time that would otherwise be spent on certain security tasks can be reinvested into tasks that provide more value to your business. Managed services can also reduce the scope of your compliance requirements by shifting some control requirements to AWS. Level of risk exposed if this best practice is not established: Medium Implementation guidance There are multiple ways you can integrate the components of your workload on AWS. Installing and running technologies on Amazon EC2 instances often requires you to take on the largest share of the overall security responsibility. To help reduce the burden of operating certain controls, identify AWS managed",
+        "reranker_score": 5.959151268005371,
+        "relevance": 0
+    },
+    {
+        "question_id": 10,
+        "question": "How can AWS security best practices reduce risks in cloud workloads?",
+        "rank": 4,
+        "source": "aws-security-pillar.pdf",
+        "page": 28,
+        "text": "Security Pillar AWS Well-Architected Framework SEC01-BP05 Reduce security management scope Determine if you can reduce your security scope by using AWS services that shift management of certain controls to AWS (managed services). These services can help reduce your security maintenance tasks, such as infrastructure provisioning, software setup, patching, or backups. Desired outcome: You consider the scope of your security management when selecting AWS services for your workload. The cost of management overhead and maintenance tasks (the total cost of ownership, or TCO) is weighed against the cost of the services you select, in addition to other Well-Architected considerations. You incorporate AWS control and compliance documentation into your control evaluation and veriﬁcation procedures. Common anti-patterns: • Deploying workloads without thoroughly understanding the shared responsibility model for the services you select. • Hosting databases and other technologies on virtual machines without having evaluated a managed service equivalent. • Not including security management tasks into the total cost of ownership of hosting technologies on virtual machines when compared to managed service options. Beneﬁts of establishing this best practice: Using managed services can reduce your overall burden of managing operational security controls, which can reduce your security risks and total cost of ownership. Time that would otherwise be spent on certain security tasks can be reinvested into tasks that provide more value to your business. Managed services can also reduce the scope of your compliance requirements by shifting some control requirements to AWS. Level of risk exposed if this best practice is not established: Medium Implementation guidance There are multiple ways you can integrate the components of your workload on AWS. Installing and running technologies on Amazon EC2 instances often requires you to take on the largest share of the overall security responsibility. To help reduce the burden of operating certain controls, identify AWS",
+        "reranker_score": 5.879082679748535,
+        "relevance": 1
+    },
+    {
+        "question_id": 10,
+        "question": "How can AWS security best practices reduce risks in cloud workloads?",
+        "rank": 5,
+        "source": "aws-well-architected-framework.pdf",
+        "page": 447,
+        "text": "AWS Well-Architected Framework Framework • You perform the security review process too late. Beneﬁts of establishing this best practice: • Better knowledge of the organizational requirements for security early in the development cycle. • Being able to identify and remediate potential security issues faster, resulting in a quicker delivery of features. • Improved quality of software and systems. Level of risk exposed if this best practice is not established: Medium Implementation guidance To build secure and high-quality software, provide training to your team on common practices for secure development and operation of applications. This practice can help your team prevent, detect, and remediate security issues earlier in the development lifecycle, which can accelerate your delivery timeline. To achieve this practice, consider training your team on threat modeling using AWS resources like the Threat Modeling Workshop. Threat modeling can help your team understand potential security risks and design systems with security in mind from the outset. Additionally, you can provide access to AWS Training and Certiﬁcation, industry, or AWS Partner training on secure development practices. For more detail on a comprehensive approach to designing, developing, securing, and eﬃciently operating at scale, see AWS DevOps Guidance. Clearly deﬁne and communicate your organization's security review process, and outline the responsibilities of your team, the security team, and other stakeholders. Publish self- service guidance, code examples, and templates that demonstrate how to meet your security requirements. You can use AWS services like AWS CloudFormation, AWS Cloud Development Kit (AWS CDK) (AWS CDK) Constructs, and Service Catalog to provide pre-approved, secure conﬁgurations and reduce the need for custom setups. Regularly gather feedback from your team on their experience with the security review process and training, and use this feedback to continuously improve. Conduct game days or bug bash campaigns to identify and address security issues",
+        "reranker_score": 5.755752086639404,
+        "relevance": 2
+    }
+]

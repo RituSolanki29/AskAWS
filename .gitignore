@@ -1,0 +1,40 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated indexes and application data
+data/index/
+data/processed/
+
+# Model caches
+.cache/
+.cache/huggingface/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Generated evaluation reports
+eval/*_report.json
+
+# Local databases
+*.db
+*.sqlite3

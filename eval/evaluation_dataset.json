@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "question": "Why can't I connect to my EC2 instance using SSH?",
+    "expected_topics": [
+      "instance status checks",
+      "security group inbound SSH rule",
+      "port 22",
+      "network connectivity",
+      "private key permissions"
+    ],
+    "source": "aws-ec2-ssh-troubleshooting.pdf"
+  },
+  {
+    "id": 2,
+    "question": "What should I check if my EC2 instance fails its status checks?",
+    "expected_topics": [
+      "instance status checks",
+      "system status checks",
+      "instance status checks",
+      "underlying infrastructure",
+      "instance configuration"
+    ],
+    "source": "aws-ec2-ssh-troubleshooting.pdf"
+  },
+  {
+    "id": 3,
+    "question": "How can I connect to an EC2 instance without using an SSH key pair?",
+    "expected_topics": [
+      "AWS Systems Manager",
+      "Session Manager",
+      "browser-based shell",
+      "IAM permissions",
+      "instance prerequisites"
+    ],
+    "source": "aws-ec2-ssh-troubleshooting.pdf"
+  },
+  {
+    "id": 4,
+    "question": "Why might an EC2 instance be unreachable even when it is running?",
+    "expected_topics": [
+      "security groups",
+      "network ACLs",
+      "route tables",
+      "public IP address",
+      "network connectivity"
+    ],
+    "source": "aws-ec2-ssh-troubleshooting.pdf"
+  },
+  {
+    "id": 5,
+    "question": "How do I troubleshoot an EC2 security group that blocks SSH access?",
+    "expected_topics": [
+      "inbound rules",
+      "TCP",
+      "port 22",
+      "source IP address",
+      "security group configuration"
+    ],
+    "source": "aws-ec2-ssh-troubleshooting.pdf"
+  },
+  {
+    "id": 6,
+    "question": "What happens if an EC2 instance's private key is lost?",
+    "expected_topics": [
+      "private key",
+      "key pair",
+      "AWS does not retain private keys",
+      "alternative access methods"
+    ],
+    "source": "aws-ec2-ssh-troubleshooting.pdf"
+  },
+  {
+    "id": 7,
+    "question": "What is the AWS Well-Architected Framework?",
+    "expected_topics": [
+      "operational excellence",
+      "security",
+      "reliability",
+      "performance efficiency",
+      "cost optimization",
+      "sustainability"
+    ],
+    "source": "aws-well-architected-framework.pdf"
+  },
+  {
+    "id": 8,
+    "question": "What are the main principles of the AWS Security Pillar?",
+    "expected_topics": [
+      "security best practices",
+      "identity and access management",
+      "detection",
+      "infrastructure protection",
+      "data protection",
+      "incident response"
+    ],
+    "source": "aws-security-pillar.pdf"
+  },
+  {
+    "id": 9,
+    "question": "How does the AWS Reliability Pillar help design reliable workloads?",
+    "expected_topics": [
+      "foundations",
+      "workload architecture",
+      "change management",
+      "failure management",
+      "recovery"
+    ],
+    "source": "aws-reliability-pillar.pdf"
+  },
+  {
+    "id": 10,
+    "question": "How can AWS security best practices reduce risks in cloud workloads?",
+    "expected_topics": [
+      "least privilege",
+      "identity management",
+      "data protection",
+      "monitoring",
+      "security incident response"
+    ],
+    "source": "aws-security-pillar.pdf"
+  }
+]
