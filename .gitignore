@@ -25,6 +25,8 @@ data/processed/
 .vscode/
 .idea/
 
+data/raw/
+
 # OS
 .DS_Store
 Thumbs.db
@@ -38,3 +40,6 @@ eval/*_report.json
 # Local databases
 *.db
 *.sqlite3
+
+# Ececuting cmd
+# streamlit run ui/app.py

@@ -1,9 +1,7 @@
 
 import re
 import unicodedata
-import torch
 from typing import List, Dict
-from sentence_transformers import CrossEncoder
 
 
 class ClaimVerifier:
@@ -178,8 +176,41 @@ class ClaimVerifier:
         high_entailment_threshold: float = 0.75,
         minimum_relevance_for_high_entailment: float = 0.20
     ):
+        print("Initializing claim verifier (NLI model deferred)...")
+
+        self.model = None
+        self.label_mapping = None
+
+
+
+        self.entailment_threshold = entailment_threshold
+        self.contradiction_threshold = contradiction_threshold
+        self.max_evidence_sentences = max_evidence_sentences
+        self.min_relevance_for_evidence = min_relevance_for_evidence
+        self.min_relevance_for_support = min_relevance_for_support
+        self.min_relevance_for_contradiction = min_relevance_for_contradiction
+
+        self.high_relevance_entailment_threshold = (
+            high_relevance_entailment_threshold
+        )
+
+        self.high_relevance_threshold = high_relevance_threshold
+        self.high_entailment_threshold = high_entailment_threshold
+
+        self.minimum_relevance_for_high_entailment = (
+            minimum_relevance_for_high_entailment
+        )
+
+        print("Claim verifier initialized. NLI model will load on demand.")
+
+    def _load_model(self):
+
+        if self.model is not None:
+            return
 
         print("Loading NLI claim verification model...")
+
+        from sentence_transformers import CrossEncoder
 
         self.model = CrossEncoder(
             "cross-encoder/nli-deberta-v3-small",
@@ -188,26 +219,9 @@ class ClaimVerifier:
 
         self.label_mapping = self.model.model.config.id2label
 
-        self.entailment_threshold = entailment_threshold
-        self.contradiction_threshold = contradiction_threshold
-        self.max_evidence_sentences = max_evidence_sentences
-        self.min_relevance_for_evidence = min_relevance_for_evidence
-        self.min_relevance_for_support = min_relevance_for_support
-        self.min_relevance_for_contradiction = min_relevance_for_contradiction
-        self.max_relevance_gap_for_contradiction = (
-            max_relevance_gap_for_contradiction
-        )
-        self.high_relevance_entailment_threshold = (
-            high_relevance_entailment_threshold
-        )
-        self.high_relevance_threshold = high_relevance_threshold
-        self.high_entailment_threshold = high_entailment_threshold
-        self.minimum_relevance_for_high_entailment = (
-            minimum_relevance_for_high_entailment
-        )
-
         print("NLI model loaded successfully!")
         print("Model labels:", self.label_mapping)
+
 
     @staticmethod
     def normalize_text(text: str) -> str:
@@ -614,6 +628,10 @@ class ClaimVerifier:
         claim: str,
         evidence_sentence: str
     ) -> Dict:
+
+        self._load_model()
+
+        import torch
 
         logits = self.model.predict(
             [(evidence_sentence, claim)],

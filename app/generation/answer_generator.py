@@ -17,16 +17,12 @@ class AnswerGenerator:
         # Load environment variables
         env_file = project_root / ".env"
 
-        if not env_file.exists():
-            raise FileNotFoundError(
-                f".env file not found at: {env_file}"
+        if  env_file.exists():
+            load_dotenv(
+                dotenv_path=env_file,
+                override=False,
+                encoding="utf-8-sig"
             )
-
-        load_dotenv(
-            dotenv_path=env_file,
-            override=True,
-            encoding="utf-8-sig"
-        )
 
         # Read Groq API key
         api_key = os.getenv("GROQ_API_KEY")
@@ -34,7 +30,7 @@ class AnswerGenerator:
         if not api_key:
             raise ValueError(
                 f"GROQ_API_KEY is missing. "
-                f"Please check your .env file: {env_file}"
+                f"Set it in your environment variables."
             )
 
         # Initialize Groq client
